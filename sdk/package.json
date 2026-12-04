@@ -1,0 +1,15 @@
+{
+  "name": "experts21-ask-grace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ask Grace (food-safety-specialist) a question with the Claude Agent SDK",
+  "type": "module",
+  "engines": { "node": ">=18.14.0" },
+  "scripts": {
+    "ask": "node ask-grace.mjs",
+    "check": "node ask-grace.mjs --dry-run \"Test question\""
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.336"
+  }
+}

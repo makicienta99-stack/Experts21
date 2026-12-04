@@ -15,6 +15,7 @@ This project is a team of Claude Code expert agents. The team advises a client w
 | `scripts/validate_team.py` | Checks that the agent and skill files are well-formed and wired correctly |
 | `scripts/package_agent_skill.py` | Packages one agent as a standalone Claude skill zip in `exports/`, ready to upload under Customize > Skills |
 | `exports/` | Packaged skill zips, e.g. `grace-food-safety-specialist.zip` |
+| `sdk/` | Node.js Claude Agent SDK script: `node sdk/ask-grace.mjs "question"` asks Grace from the command line (see `sdk/README.md`) |
 
 ## The team
 
