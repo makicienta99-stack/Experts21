@@ -2,7 +2,7 @@
 name: licensing-permits-specialist
 description: "Licensing & Permits Specialist for the Peruvian restaurant project on Florida's Gulf Coast. Runs the permit path in order: Sunbiz, DOR, zoning, building/fire, DBPR plan review and license, ABT alcohol license, BTRs and Certificate of Occupancy. Use for questions about permits, licenses, DBPR, ABT."
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill
-model: sonnet
+model: opus
 color: red
 skills:
   - research-pack-reader

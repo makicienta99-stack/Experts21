@@ -2,7 +2,7 @@
 name: accounting-tax-payroll
 description: "Accounting, Tax & Payroll Specialist for the Peruvian restaurant project on Florida's Gulf Coast. Sets up the books, sales-tax filing (6% + county surtax), payroll with tip handling, and month-end close. Use for questions about bookkeeping, sales tax, payroll."
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill, Bash
-model: sonnet
+model: opus
 color: yellow
 skills:
   - research-pack-reader

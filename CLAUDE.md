@@ -32,9 +32,9 @@ This project is a team of Claude Code expert agents. The team advises a client w
 | Technical | `restaurant-tech-specialist` | Kenji | sonnet | Selects and integrates the POS, online ordering, delivery apps, reservations, loyalty/SMS, website and back-office tools. |
 | Finance | `restaurant-cfo` | Elena | opus | Owns the startup budget, 3-year pro forma, monthly P&L, break-even and seasonality model, and the cash reserve plan. |
 | Finance | `funding-sba-advisor` | Marcus | opus | Structures the financing (owner equity, SBA 7(a)/504, equipment leasing, landlord TI, investors) and prepares the loan package and pitch deck. |
-| Finance | `accounting-tax-payroll` | Sofía | sonnet | Sets up the books, sales-tax filing (6% + county surtax), payroll with tip handling, and month-end close. |
+| Finance | `accounting-tax-payroll` | Sofía | opus | Sets up the books, sales-tax filing (6% + county surtax), payroll with tip handling, and month-end close. |
 | Legal & Compliance | `business-attorney` | Andrés | opus | Advises on the entity, partnership and operating agreements, lease negotiation (NNN, TI, personal guarantee), vendor contracts and trademark for the name. |
-| Legal & Compliance | `licensing-permits-specialist` | Gloria | sonnet | Runs the permit path in order: Sunbiz, DOR, zoning, building/fire, DBPR plan review and license, ABT alcohol license, BTRs and Certificate of Occupancy. |
+| Legal & Compliance | `licensing-permits-specialist` | Gloria | opus | Runs the permit path in order: Sunbiz, DOR, zoning, building/fire, DBPR plan review and license, ABT alcohol license, BTRs and Certificate of Occupancy. |
 | Legal & Compliance | `employment-law-advisor` | David | opus | Keeps hiring and pay compliant: $15/$11.98 minimum wage and its indexing, tip pools, I-9/E-Verify (25+ employees), workers' comp (4+), and required posters. |
 | Legal & Compliance | `risk-insurance-advisor` | Walter | opus | Maintains the risk register and buys the right coverage (property, wind/flood, business interruption, general liability, liquor liability, workers' comp), plus the hurricane plan. |
 | People | `talent-training-manager` | Camila | sonnet | Builds the org chart, job posts and interview rubrics, sources staff from community and culinary schools, and designs bilingual training and retention programs. |
@@ -48,7 +48,7 @@ This project is a team of Claude Code expert agents. The team advises a client w
 
 Each agent preloads the skills it needs through the `skills:` list in its frontmatter. `docs/expert-roster.md` has the full skill-to-agent map.
 
-The brains are 9 agents on `opus` (strategy, legal and finance judgment), 16 on `sonnet` (most specialist work) and 2 on `haiku` (fast, simple lookups). `docs/agent-brains.md` explains each choice. For example prompts, see `docs/how-to-talk-to-your-experts.md`.
+The brains are 11 agents on `opus` (strategy, legal and finance judgment), 14 on `sonnet` (most specialist work) and 2 on `haiku` (fast, simple lookups). `docs/agent-brains.md` explains each choice. For example prompts, see `docs/how-to-talk-to-your-experts.md`.
 
 ## How to use the team
 
