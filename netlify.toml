@@ -1,0 +1,21 @@
+# Netlify builds the expert-team web app in web/ with no extra settings.
+# The build reads .claude/agents, .claude/skills, knowledge/ and docs/ from this repository.
+
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"

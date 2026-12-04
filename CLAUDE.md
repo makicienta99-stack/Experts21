@@ -16,6 +16,8 @@ This project is a team of Claude Code expert agents. The team advises a client w
 | `scripts/package_agent_skill.py` | Packages one agent as a standalone Claude skill zip in `exports/`, ready to upload under Customize > Skills |
 | `exports/` | Packaged skill zips, e.g. `grace-food-safety-specialist.zip` |
 | `sdk/` | Node.js Claude Agent SDK script: `node sdk/ask-grace.mjs "question"` asks Grace from the command line (see `sdk/README.md`) |
+| `web/` | React web app for chatting with the team (sidebar of agents, chat, "Ask the whole team" through the orchestrator). Its build reads the agents, skills, knowledge folders and research pack; the Claude API call runs in a Netlify Function (`web/netlify/functions/ask.mjs`). Deploy steps in `web/README.md` |
+| `netlify.toml` | Netlify build settings for `web/` (no manual settings needed) |
 
 ## The team
 

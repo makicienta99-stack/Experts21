@@ -1,0 +1,30 @@
+{
+  "name": "experts21-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chat with the Peruvian restaurant expert team. React front end, Claude API call in a Netlify Function.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "team": "node scripts/build-team.mjs",
+    "prebuild": "node scripts/build-team.mjs",
+    "build": "vite build",
+    "dev": "node scripts/build-team.mjs && vite",
+    "preview": "vite preview",
+    "test:function": "node scripts/test-function.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "vite": "^8.4.1"
+  }
+}
