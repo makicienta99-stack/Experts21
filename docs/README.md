@@ -18,6 +18,7 @@ Research compiled **December 4, 2026** as shared context for the team of expert 
 | — | [expert-roster.md](expert-roster.md) | The 27 agents (25 experts + orchestrator + agent architect) and their 42 shared skills |
 | — | [deliverables/](deliverables/) | Answers and documents produced by the expert team |
 | — | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts: one expert, several experts via the orchestrator, the whole team |
+| — | [agent-brains.md](agent-brains.md) | Each agent's model, name, voice and working style, and its knowledge folder |
 
 ## Executive summary
 

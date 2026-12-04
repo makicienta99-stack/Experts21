@@ -8,6 +8,10 @@ Checks:
   - each skill's metadata.used_by matches the agents that preload it
   - every skill is used by at least one agent
   - every expert agent appears in the expert-routing table
+  - every agent has a model (opus, sonnet, haiku, fable or inherit)
+  - every agent has knowledge/<name>/README.md and its prompt tells it to read that folder
+  - every agent has a ## Personality section with a first name unique in the team
+  - docs/agent-brains.md lists every agent with the same model as its file
   - team size is between 10 and 50 agents
 Run:  python3 scripts/validate_team.py      (exit code 1 on errors)
 """
@@ -18,6 +22,9 @@ AGENTS = os.path.join(ROOT, ".claude", "agents")
 SKILLS = os.path.join(ROOT, ".claude", "skills")
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 COORDINATORS = {"orchestrator", "agent-architect"}
+MODELS = {"opus", "sonnet", "haiku", "fable", "inherit"}
+KNOWLEDGE = os.path.join(ROOT, "knowledge")
+BRAINS = os.path.join(ROOT, "docs", "agent-brains.md")
 
 def frontmatter(path):
     text = open(path, encoding="utf-8").read()
@@ -61,7 +68,7 @@ def mini_yaml(raw):
     return data
 
 errors, warnings = [], []
-agents, skills = {}, {}
+agents, skills, models, first_names = {}, {}, {}, {}
 
 for f in sorted(os.listdir(AGENTS)):
     if not f.endswith(".md"):
@@ -81,6 +88,21 @@ for f in sorted(os.listdir(AGENTS)):
     if "Agent" in [t.strip() for t in tools.split(",")] and name not in COORDINATORS:
         warnings.append(f"agent {name}: has the Agent tool but is not a coordinator")
     agents[name] = fm.get("skills") or []
+    models[name] = fm.get("model")
+    if fm.get("model") not in MODELS:
+        errors.append(f"agent {name}: model '{fm.get('model')}' should be one of {sorted(MODELS)}")
+    body = open(os.path.join(AGENTS, f), encoding="utf-8").read()
+    if not os.path.isfile(os.path.join(KNOWLEDGE, name, "README.md")):
+        errors.append(f"agent {name}: missing knowledge/{name}/README.md")
+    if f"knowledge/{name}/" not in body:
+        errors.append(f"agent {name}: prompt does not tell it to read knowledge/{name}/")
+    m = re.search(r"## Personality\n- \*\*Name:\*\* ([^.]+)\.", body)
+    if not m:
+        errors.append(f"agent {name}: missing ## Personality section with a Name")
+    elif m.group(1) in first_names.values():
+        errors.append(f"agent {name}: first name '{m.group(1)}' is already used")
+    else:
+        first_names[name] = m.group(1)
 
 for d in sorted(os.listdir(SKILLS)):
     p = os.path.join(SKILLS, d, "SKILL.md")
@@ -127,6 +149,21 @@ if os.path.isfile(routing):
             errors.append(f"agent {a}: not in the expert-routing table")
 else:
     errors.append("expert-routing skill is missing")
+
+if os.path.isfile(BRAINS):
+    brains = open(BRAINS, encoding="utf-8").read()
+    for a, mdl in models.items():
+        row = re.search(r"^\| `" + re.escape(a) + r"` \|.*$", brains, re.M)
+        if not row:
+            errors.append(f"agent {a}: missing from docs/agent-brains.md")
+        elif f"`{mdl}`" not in row.group(0):
+            errors.append(f"agent {a}: docs/agent-brains.md model differs from the agent file ({mdl})")
+else:
+    errors.append("docs/agent-brains.md is missing")
+if os.path.isdir(KNOWLEDGE):
+    for d in os.listdir(KNOWLEDGE):
+        if os.path.isdir(os.path.join(KNOWLEDGE, d)) and d not in agents:
+            warnings.append(f"knowledge/{d}/ has no matching agent")
 
 if not 10 <= len(agents) <= 50:
     errors.append(f"team has {len(agents)} agents; keep it between 10 and 50")
