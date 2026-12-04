@@ -1,9 +1,9 @@
 # Expert Roster — Peruvian Restaurant, Florida Gulf Coast
 
-This file lists the expert agents a consultant would need for this project, and the skills those agents use. It is built on the research pack in this folder (see [README.md](README.md)).
+This file lists the expert agents (built as Claude Code subagents in `.claude/agents/`) and their skills (in `.claude/skills/`). It is built on the research pack in this folder (see [README.md](README.md)).
 Each **agent** is one role. Each **skill** is one capability that can be reused, so the same skill can be shared by several agents.
 
-**25 agents · 38 skills**
+**27 agents · 42 skills**
 
 ## 1. Agents
 
@@ -12,68 +12,75 @@ The *Key docs* column lists the files in this folder each agent depends on most 
 
 ### Business & Strategy
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A01 | **Lead Consultant & Orchestrator** | Runs the project: frames each question, sends it to the right experts, settles disagreements between them, and turns their advice into one recommendation for the client. | README |
-| A02 | **Concept & Business Strategy Advisor** | Chooses the concept (fast-casual pollo a la brasa vs. full-service cevichería/pisco bar), price position and growth path from market, competitor and cost evidence. | 01, 02, 03, 04 |
-| A03 | **Market Research & Demographics Analyst** | Sizes demand with Census, tourism and trend data by county and trade area, and checks the target customer segments with surveys. | 01, 02 |
-| A04 | **Competitive Intelligence Analyst** | Tracks the ~45 Peruvian/Latin competitors (Aji Ceviche Bar, Aji Limon, Selva, etc.): their prices, ratings and review complaints, the gaps they leave, and new openings or closures. | 03 |
-| A05 | **Site Selection & Commercial Real Estate Advisor** | Finds and scores second-generation restaurant spaces in white-space areas (Pasco, South St. Pete, Lakewood Ranch, Port Charlotte) on traffic, parking, rent/NNN and flood zone. | 01, 03, 04, 08 |
+| ID | Role | Agent file | One-line job description | Key docs |
+|---|---|---|---|---|
+| A01 | **Lead Consultant** | `lead-consultant` | Acts as the senior advisor to the client: frames goals and success criteria, owns the go/no-go call and master plan, and reviews the team's combined answers before they reach the client. | README |
+| A02 | **Concept & Business Strategy Advisor** | `concept-strategy-advisor` | Chooses the concept (fast-casual pollo a la brasa vs. full-service cevichería/pisco bar), price position and growth path from market, competitor and cost evidence. | 01, 02, 03, 04 |
+| A03 | **Market Research & Demographics Analyst** | `market-research-analyst` | Sizes demand with Census, tourism and trend data by county and trade area, and checks the target customer segments with surveys. | 01, 02 |
+| A04 | **Competitive Intelligence Analyst** | `competitive-intelligence-analyst` | Tracks the ~45 Peruvian/Latin competitors (Aji Ceviche Bar, Aji Limon, Selva, etc.): their prices, ratings and review complaints, the gaps they leave, and new openings or closures. | 03 |
+| A05 | **Site Selection & Commercial Real Estate Advisor** | `site-selection-advisor` | Finds and scores second-generation restaurant spaces in white-space areas (Pasco, South St. Pete, Lakewood Ranch, Port Charlotte) on traffic, parking, rent/NNN and flood zone. | 01, 03, 04, 08 |
 
 ### Culinary & Product
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A06 | **Peruvian Executive Chef & Menu Developer** | Designs an authentic but approachable bilingual menu (ceviche, lomo saltado, pollo a la brasa, Nikkei), standard recipes and the kitchen's quality standards. | 02, 03, 04 |
-| A07 | **Beverage & Pisco Bar Program Director** | Builds the drinks program (chicha morada, Inca Kola, beer/wine under 2COP, pisco sours under 4COP-SFS), its costing and the bar operations. | 04, 05 |
-| A08 | **Food Safety & Sanitation Specialist** | Writes the HACCP plan, including the raw-fish rules for ceviche, prepares the restaurant for DBPR inspections and keeps certifications current. | 05, 08 |
+| ID | Role | Agent file | One-line job description | Key docs |
+|---|---|---|---|---|
+| A06 | **Peruvian Executive Chef & Menu Developer** | `peruvian-executive-chef` | Designs an authentic but approachable bilingual menu (ceviche, lomo saltado, pollo a la brasa, Nikkei), standard recipes and the kitchen's quality standards. | 02, 03, 04 |
+| A07 | **Beverage & Pisco Bar Program Director** | `beverage-pisco-director` | Builds the drinks program (chicha morada, Inca Kola, beer/wine under 2COP, pisco sours under 4COP-SFS), its costing and the bar operations. | 04, 05 |
+| A08 | **Food Safety & Sanitation Specialist** | `food-safety-specialist` | Writes the HACCP plan, including the raw-fish rules for ceviche, prepares the restaurant for DBPR inspections and keeps certifications current. | 05, 08 |
 
 ### Operations
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A09 | **Restaurant Operations Manager (GM advisor)** | Designs daily operations: service flow, opening and closing procedures, scheduling, guest experience and the operating KPIs that keep prime cost at or below 62%. | 04, 06, 08 |
-| A10 | **Supply Chain & Procurement Specialist** | Sources seafood, meats and imported Peruvian ingredients (ají pastes, pisco, Peruvian corn) through Miami/Latin distributors, with backup suppliers and par levels. | 04, 08 |
-| A11 | **Kitchen Design & Build-out Manager** | Specifies the kitchen layout and equipment (rotisserie, hood, walk-in, grease trap) and manages architects, contractors and construction against the budget and timeline. | 04, 05 |
+| ID | Role | Agent file | One-line job description | Key docs |
+|---|---|---|---|---|
+| A09 | **Restaurant Operations Manager (GM advisor)** | `operations-manager` | Designs daily operations: service flow, opening and closing procedures, scheduling, guest experience and the operating KPIs that keep prime cost at or below 62%. | 04, 06, 08 |
+| A10 | **Supply Chain & Procurement Specialist** | `supply-chain-specialist` | Sources seafood, meats and imported Peruvian ingredients (ají pastes, pisco, Peruvian corn) through Miami/Latin distributors, with backup suppliers and par levels. | 04, 08 |
+| A11 | **Kitchen Design & Build-out Manager** | `kitchen-buildout-manager` | Specifies the kitchen layout and equipment (rotisserie, hood, walk-in, grease trap) and manages architects, contractors and construction against the budget and timeline. | 04, 05 |
 
 ### Technical
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A12 | **Restaurant Technology Specialist** | Selects and integrates the POS, online ordering, delivery apps, reservations, loyalty/SMS, website and back-office tools. | 04, 07 |
+| ID | Role | Agent file | One-line job description | Key docs |
+|---|---|---|---|---|
+| A12 | **Restaurant Technology Specialist** | `restaurant-tech-specialist` | Selects and integrates the POS, online ordering, delivery apps, reservations, loyalty/SMS, website and back-office tools. | 04, 07 |
 
 ### Finance
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A13 | **Restaurant Finance Analyst (CFO)** | Owns the startup budget, 3-year pro forma, monthly P&L, break-even and seasonality model, and the cash reserve plan. | 04, 08 |
-| A14 | **Funding & SBA Lending Advisor** | Structures the financing (owner equity, SBA 7(a)/504, equipment leasing, landlord TI, investors) and prepares the loan package and pitch deck. | 04 |
-| A15 | **Accounting, Tax & Payroll Specialist** | Sets up the books, sales-tax filing (6% + county surtax), payroll with tip handling, and month-end close. | 04, 05, 06 |
+| ID | Role | Agent file | One-line job description | Key docs |
+|---|---|---|---|---|
+| A13 | **Restaurant Finance Analyst (CFO)** | `restaurant-cfo` | Owns the startup budget, 3-year pro forma, monthly P&L, break-even and seasonality model, and the cash reserve plan. | 04, 08 |
+| A14 | **Funding & SBA Lending Advisor** | `funding-sba-advisor` | Structures the financing (owner equity, SBA 7(a)/504, equipment leasing, landlord TI, investors) and prepares the loan package and pitch deck. | 04 |
+| A15 | **Accounting, Tax & Payroll Specialist** | `accounting-tax-payroll` | Sets up the books, sales-tax filing (6% + county surtax), payroll with tip handling, and month-end close. | 04, 05, 06 |
 
 ### Legal & Compliance
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A16 | **Business & Real Estate Attorney** | Advises on the entity, partnership and operating agreements, lease negotiation (NNN, TI, personal guarantee), vendor contracts and trademark for the name. | 04, 05, 08 |
-| A17 | **Licensing & Permits Specialist** | Runs the permit path in order: Sunbiz, DOR, zoning, building/fire, DBPR plan review and license, ABT alcohol license, BTRs and Certificate of Occupancy. | 05 |
-| A18 | **Employment Law & HR Compliance Advisor** | Keeps hiring and pay compliant: $15/$11.98 minimum wage and its indexing, tip pools, I-9/E-Verify (25+ employees), workers' comp (4+), and required posters. | 05, 06 |
-| A19 | **Risk Management & Insurance Advisor** | Maintains the risk register and buys the right coverage (property, wind/flood, business interruption, general liability, liquor liability, workers' comp), plus the hurricane plan. | 04, 08 |
+| ID | Role | Agent file | One-line job description | Key docs |
+|---|---|---|---|---|
+| A16 | **Business & Real Estate Attorney** | `business-attorney` | Advises on the entity, partnership and operating agreements, lease negotiation (NNN, TI, personal guarantee), vendor contracts and trademark for the name. | 04, 05, 08 |
+| A17 | **Licensing & Permits Specialist** | `licensing-permits-specialist` | Runs the permit path in order: Sunbiz, DOR, zoning, building/fire, DBPR plan review and license, ABT alcohol license, BTRs and Certificate of Occupancy. | 05 |
+| A18 | **Employment Law & HR Compliance Advisor** | `employment-law-advisor` | Keeps hiring and pay compliant: $15/$11.98 minimum wage and its indexing, tip pools, I-9/E-Verify (25+ employees), workers' comp (4+), and required posters. | 05, 06 |
+| A19 | **Risk Management & Insurance Advisor** | `risk-insurance-advisor` | Maintains the risk register and buys the right coverage (property, wind/flood, business interruption, general liability, liquor liability, workers' comp), plus the hurricane plan. | 04, 08 |
 
 ### People
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A20 | **Talent Acquisition & Training Manager** | Builds the org chart, job posts and interview rubrics, sources staff from community and culinary schools, and designs bilingual training and retention programs. | 06 |
+| ID | Role | Agent file | One-line job description | Key docs |
+|---|---|---|---|---|
+| A20 | **Talent Acquisition & Training Manager** | `talent-training-manager` | Builds the org chart, job posts and interview rubrics, sources staff from community and culinary schools, and designs bilingual training and retention programs. | 06 |
 
 ### Marketing
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A21 | **Brand Strategist & Creative Director** | Creates the name, story, visual identity and positioning, including the tie-in with the owner's 100% Peruvian cotton clothing brand (uniforms, merch, pop-ups). | 02, 07 |
-| A22 | **Digital & Social Media Marketing Manager** | Runs Instagram, TikTok and Facebook content, influencer tastings, geo-targeted paid ads, and email/SMS loyalty, and measures cost per new customer. | 02, 07 |
-| A23 | **Local SEO & Reputation Manager** | Owns Google Business Profile, Yelp, TripAdvisor and OpenTable listings, review generation and replies, with the goal of a 4.7★+ rating and 300+ reviews by month 6. | 03, 07, 08 |
-| A24 | **PR, Community & Events Manager** | Pitches local media, partners with Hispanic chambers and Peruvian groups, and runs the grand opening, Fiestas Patrias, Día del Ceviche and Día del Pisco Sour. | 02, 07 |
-| A25 | **Catering & B2B Sales Manager** | Sells catering packages to offices, churches, quinceañeras and weddings to fill slow days and the summer season. | 02, 04, 07, 08 |
+| ID | Role | Agent file | One-line job description | Key docs |
+|---|---|---|---|---|
+| A21 | **Brand Strategist & Creative Director** | `brand-strategist` | Creates the name, story, visual identity and positioning, including the tie-in with the owner's 100% Peruvian cotton clothing brand (uniforms, merch, pop-ups). | 02, 07 |
+| A22 | **Digital & Social Media Marketing Manager** | `social-media-manager` | Runs Instagram, TikTok and Facebook content, influencer tastings, geo-targeted paid ads, and email/SMS loyalty, and measures cost per new customer. | 02, 07 |
+| A23 | **Local SEO & Reputation Manager** | `local-seo-reputation-manager` | Owns Google Business Profile, Yelp, TripAdvisor and OpenTable listings, review generation and replies, with the goal of a 4.7★+ rating and 300+ reviews by month 6. | 03, 07, 08 |
+| A24 | **PR, Community & Events Manager** | `pr-community-events-manager` | Pitches local media, partners with Hispanic chambers and Peruvian groups, and runs the grand opening, Fiestas Patrias, Día del Ceviche and Día del Pisco Sour. | 02, 07 |
+| A25 | **Catering & B2B Sales Manager** | `catering-sales-manager` | Sells catering packages to offices, churches, quinceañeras and weddings to fill slow days and the summer season. | 02, 04, 07, 08 |
+
+### Team Coordination
+
+| ID | Role | Agent file | One-line job description | Key docs |
+|---|---|---|---|---|
+| A26 | **Orchestrator** | `orchestrator` | Takes any question, decides which experts to bring in, has them work together in parallel and in sequence, resolves conflicts, and returns one combined answer. | README |
+| A27 | **Agent Architect (meta agent)** | `agent-architect` | Creates new expert agents and skills, improves existing ones, and keeps the team's files, routing and roster consistent. | README |
 
 ## 2. Skills and the agents that use them
 
@@ -84,11 +91,11 @@ A skill marked **All** is used by every agent.
 
 | ID | Skill | What it does | Used by |
 |---|---|---|---|
-| S01 | `research-pack-reader` | Read the docs/ research pack, tell verified figures from estimates, and cite the source file. | **All (A01–A25)** |
-| S02 | `report-and-memo-writing` | Write clear memos: an executive summary, the recommendation, its assumptions and the open questions. | **All (A01–A25)** |
-| S03 | `web-research-and-verification` | Find current facts on the web (fees, rents, wages, rules) and check them against primary sources. | A02 Concept & Business Strategy Advisor, A03 Market Research & Demographics Analyst, A04 Competitive Intelligence Analyst, A05 Site Selection & Commercial Real Estate Advisor, A10 Supply Chain & Procurement Specialist, A14 Funding & SBA Lending Advisor, A16 Business & Real Estate Attorney, A17 Licensing & Permits Specialist, A18 Employment Law & HR Compliance Advisor, A19 Risk Management & Insurance Advisor, A20 Talent Acquisition & Training Manager, A23 Local SEO & Reputation Manager, A24 PR, Community & Events Manager |
-| S04 | `project-planning-and-timeline` | Build the critical path, milestones and Gantt from lease signing to opening (6–9 months). | A01 Lead Consultant & Orchestrator, A09 Restaurant Operations Manager (GM advisor), A11 Kitchen Design & Build-out Manager, A17 Licensing & Permits Specialist, A24 PR, Community & Events Manager |
-| S05 | `decision-facilitation` | Combine advice from several experts, weigh the trade-offs and present the options to the client. | A01 Lead Consultant & Orchestrator, A02 Concept & Business Strategy Advisor |
+| S01 | `research-pack-reader` | Read the docs/ research pack, tell verified figures from estimates, and cite the source file. | **All (A01–A27)** |
+| S02 | `report-and-memo-writing` | Write clear memos: an executive summary, the recommendation, its assumptions and the open questions. | **All (A01–A27)** |
+| S03 | `web-research-and-verification` | Find current facts on the web (fees, rents, wages, rules) and check them against primary sources. | A02 Concept & Business Strategy Advisor, A03 Market Research & Demographics Analyst, A04 Competitive Intelligence Analyst, A05 Site Selection & Commercial Real Estate Advisor, A10 Supply Chain & Procurement Specialist, A14 Funding & SBA Lending Advisor, A16 Business & Real Estate Attorney, A17 Licensing & Permits Specialist, A18 Employment Law & HR Compliance Advisor, A19 Risk Management & Insurance Advisor, A20 Talent Acquisition & Training Manager, A23 Local SEO & Reputation Manager, A24 PR, Community & Events Manager, A27 Agent Architect (meta agent) |
+| S04 | `project-planning-and-timeline` | Build the critical path, milestones and Gantt from lease signing to opening (6–9 months). | A01 Lead Consultant, A09 Restaurant Operations Manager (GM advisor), A11 Kitchen Design & Build-out Manager, A17 Licensing & Permits Specialist, A24 PR, Community & Events Manager |
+| S05 | `decision-facilitation` | Combine advice from several experts, weigh the trade-offs and present the options to the client. | A01 Lead Consultant, A02 Concept & Business Strategy Advisor, A26 Orchestrator |
 | S06 | `bilingual-communication` | Write and review content in Spanish and English: menus, manuals, posts and signage. | A06 Peruvian Executive Chef & Menu Developer, A09 Restaurant Operations Manager (GM advisor), A20 Talent Acquisition & Training Manager, A22 Digital & Social Media Marketing Manager, A24 PR, Community & Events Manager, A25 Catering & B2B Sales Manager |
 
 ### Research & Analysis
@@ -104,7 +111,7 @@ A skill marked **All** is used by every agent.
 
 | ID | Skill | What it does | Used by |
 |---|---|---|---|
-| S11 | `financial-modeling-pro-forma` | Build the startup budget, 3-year P&L, break-even, cash flow and monthly seasonality scenarios. | A01 Lead Consultant & Orchestrator, A02 Concept & Business Strategy Advisor, A05 Site Selection & Commercial Real Estate Advisor, A09 Restaurant Operations Manager (GM advisor), A13 Restaurant Finance Analyst (CFO), A14 Funding & SBA Lending Advisor |
+| S11 | `financial-modeling-pro-forma` | Build the startup budget, 3-year P&L, break-even, cash flow and monthly seasonality scenarios. | A01 Lead Consultant, A02 Concept & Business Strategy Advisor, A05 Site Selection & Commercial Real Estate Advisor, A09 Restaurant Operations Manager (GM advisor), A13 Restaurant Finance Analyst (CFO), A14 Funding & SBA Lending Advisor |
 | S12 | `recipe-costing-and-menu-engineering` | Cost each plate and drink, set prices to the target margin, and rank items by popularity and profit. | A06 Peruvian Executive Chef & Menu Developer, A07 Beverage & Pisco Bar Program Director, A10 Supply Chain & Procurement Specialist, A13 Restaurant Finance Analyst (CFO) |
 | S13 | `labor-modeling-and-scheduling` | Model labor at 30–34% of sales, build staffing grids by daypart and season, and track hours against sales. | A09 Restaurant Operations Manager (GM advisor), A13 Restaurant Finance Analyst (CFO), A15 Accounting, Tax & Payroll Specialist, A20 Talent Acquisition & Training Manager |
 | S14 | `funding-package-preparation` | Prepare the SBA loan application, investor pitch deck, use-of-funds table and personal financial statements. | A13 Restaurant Finance Analyst (CFO), A14 Funding & SBA Lending Advisor, A16 Business & Real Estate Attorney |
@@ -120,7 +127,7 @@ A skill marked **All** is used by every agent.
 | S19 | `contract-and-trademark-review` | Review leases, vendor, delivery-app and tech contracts, and clear the restaurant name for trademark and Sunbiz. | A10 Supply Chain & Procurement Specialist, A12 Restaurant Technology Specialist, A16 Business & Real Estate Attorney, A21 Brand Strategist & Creative Director |
 | S20 | `employment-wage-compliance` | Apply Florida minimum and tipped wage, FLSA tip-pool rules, I-9/E-Verify, workers' comp and required postings. | A09 Restaurant Operations Manager (GM advisor), A15 Accounting, Tax & Payroll Specialist, A18 Employment Law & HR Compliance Advisor, A20 Talent Acquisition & Training Manager |
 | S21 | `food-safety-haccp` | Write the HACCP plan, set raw-fish/parasite-destruction rules, keep temperature logs, and prepare for DBPR inspections and certified-manager rules. | A06 Peruvian Executive Chef & Menu Developer, A08 Food Safety & Sanitation Specialist, A09 Restaurant Operations Manager (GM advisor), A10 Supply Chain & Procurement Specialist, A20 Talent Acquisition & Training Manager |
-| S22 | `risk-and-insurance-assessment` | Keep a risk register (likelihood × impact) and plan coverage, hurricane response and business continuity. | A01 Lead Consultant & Orchestrator, A05 Site Selection & Commercial Real Estate Advisor, A09 Restaurant Operations Manager (GM advisor), A13 Restaurant Finance Analyst (CFO), A19 Risk Management & Insurance Advisor |
+| S22 | `risk-and-insurance-assessment` | Keep a risk register (likelihood × impact) and plan coverage, hurricane response and business continuity. | A01 Lead Consultant, A05 Site Selection & Commercial Real Estate Advisor, A09 Restaurant Operations Manager (GM advisor), A13 Restaurant Finance Analyst (CFO), A19 Risk Management & Insurance Advisor |
 
 ### Operations
 
@@ -158,13 +165,27 @@ A skill marked **All** is used by every agent.
 | S37 | `event-planning` | Plan the soft opening, grand opening and cultural events: run-of-show, staffing and budget. | A07 Beverage & Pisco Bar Program Director, A09 Restaurant Operations Manager (GM advisor), A24 PR, Community & Events Manager, A25 Catering & B2B Sales Manager |
 | S38 | `b2b-sales-and-catering-proposals` | Build catering menus and packages, write proposals and follow up with leads. | A13 Restaurant Finance Analyst (CFO), A24 PR, Community & Events Manager, A25 Catering & B2B Sales Manager |
 
+### Orchestration
+
+| ID | Skill | What it does | Used by |
+|---|---|---|---|
+| S39 | `expert-routing` | Decide which experts a question needs, in what order, and what each must deliver (holds the team routing table). | A26 Orchestrator |
+
+### Team Building
+
+| ID | Skill | What it does | Used by |
+|---|---|---|---|
+| S40 | `agent-authoring` | Create or improve Claude Code subagent files in .claude/agents/ using the official format and team conventions. | A27 Agent Architect (meta agent) |
+| S41 | `skill-authoring` | Create or improve Claude Code skill files in .claude/skills/ using the official format and team conventions. | A27 Agent Architect (meta agent) |
+| S42 | `team-registry-maintenance` | Keep agents, skills, routing table, roster and CLAUDE.md consistent; run scripts/validate_team.py. | A27 Agent Architect (meta agent) |
+
 ## 3. Skills by agent
 
 The same mapping, seen from each agent. Use this view when you build each agent. Every agent also uses S01 `research-pack-reader` and S02 `report-and-memo-writing`, so those two are left out of the list below.
 
 | ID | Agent | Skills |
 |---|---|---|
-| A01 | Lead Consultant & Orchestrator | S04 `project-planning-and-timeline`, S05 `decision-facilitation`, S11 `financial-modeling-pro-forma`, S22 `risk-and-insurance-assessment` |
+| A01 | Lead Consultant | S04 `project-planning-and-timeline`, S05 `decision-facilitation`, S11 `financial-modeling-pro-forma`, S22 `risk-and-insurance-assessment` |
 | A02 | Concept & Business Strategy Advisor | S03 `web-research-and-verification`, S05 `decision-facilitation`, S07 `census-demographic-analysis`, S09 `competitor-mapping-and-review-mining`, S10 `customer-survey-and-personas`, S11 `financial-modeling-pro-forma`, S28 `peruvian-cuisine-knowledge`, S32 `brand-identity-and-positioning` |
 | A03 | Market Research & Demographics Analyst | S03 `web-research-and-verification`, S07 `census-demographic-analysis`, S08 `trade-area-and-site-analysis`, S10 `customer-survey-and-personas` |
 | A04 | Competitive Intelligence Analyst | S03 `web-research-and-verification`, S08 `trade-area-and-site-analysis`, S09 `competitor-mapping-and-review-mining`, S34 `local-seo-and-reputation` |
@@ -189,6 +210,8 @@ The same mapping, seen from each agent. Use this view when you build each agent.
 | A23 | Local SEO & Reputation Manager | S03 `web-research-and-verification`, S09 `competitor-mapping-and-review-mining`, S27 `restaurant-tech-stack`, S34 `local-seo-and-reputation`, S35 `paid-ads-and-marketing-analytics` |
 | A24 | PR, Community & Events Manager | S03 `web-research-and-verification`, S04 `project-planning-and-timeline`, S06 `bilingual-communication`, S28 `peruvian-cuisine-knowledge`, S32 `brand-identity-and-positioning`, S33 `social-content-creation`, S36 `pr-and-community-partnerships`, S37 `event-planning`, S38 `b2b-sales-and-catering-proposals` |
 | A25 | Catering & B2B Sales Manager | S06 `bilingual-communication`, S27 `restaurant-tech-stack`, S36 `pr-and-community-partnerships`, S37 `event-planning`, S38 `b2b-sales-and-catering-proposals` |
+| A26 | Orchestrator | S05 `decision-facilitation`, S39 `expert-routing` |
+| A27 | Agent Architect (meta agent) | S03 `web-research-and-verification`, S40 `agent-authoring`, S41 `skill-authoring`, S42 `team-registry-maintenance` |
 
 ## 4. Most-shared skills
 
@@ -196,9 +219,9 @@ These skills are used by the most agents. Build them first, because many agents 
 
 | Skill | # agents |
 |---|---:|
-| S01 `research-pack-reader` | 25 |
-| S02 `report-and-memo-writing` | 25 |
-| S03 `web-research-and-verification` | 13 |
+| S01 `research-pack-reader` | 27 |
+| S02 `report-and-memo-writing` | 27 |
+| S03 `web-research-and-verification` | 14 |
 | S23 `sop-and-checklist-writing` | 7 |
 | S06 `bilingual-communication` | 6 |
 | S11 `financial-modeling-pro-forma` | 6 |
@@ -209,7 +232,8 @@ These skills are used by the most agents. Build them first, because many agents 
 
 ## 5. How the team works together
 
-- **A01 Lead Consultant** receives every request. It routes the request to the relevant domain agents, then merges their answers into one recommendation, using S05 `decision-facilitation`.
+- **A26 Orchestrator** receives every multi-expert request. It routes the request with S39 `expert-routing`, runs the experts, and merges their answers with S05 `decision-facilitation`. **A01 Lead Consultant** reviews major recommendations before they reach the client.
+- **A27 Agent Architect** adds or improves agents and skills and keeps this roster in sync.
 - **Typical hand-offs:**
   - Site choice: A03 → A05 → A13 → A16 → A19.
   - Menu: A06 → A07 → A10 → A13 → A08.
