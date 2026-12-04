@@ -10,7 +10,7 @@
 // runs as the main agent of the session (the SDK equivalent of `claude --agent`),
 // so the text printed is her own answer.
 
-import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync, realpathSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { query } from "@anthropic-ai/claude-agent-sdk";
@@ -182,7 +182,20 @@ async function main() {
   console.log(answer);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Run main() only when this file is run directly (not imported). Compare real paths,
+// case-insensitively on Windows, so a drive-letter or folder-case difference
+// (e.g. "c:\\users" vs "C:\\Users") does not make the script silently do nothing.
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  const norm = (p) => {
+    const r = realpathSync(resolve(p));
+    return process.platform === "win32" ? r.toLowerCase() : r;
+  };
+  try { return norm(process.argv[1]) === norm(fileURLToPath(import.meta.url)); }
+  catch { return false; }
+}
+
+if (isMainModule()) {
   main().catch((err) => {
     console.error(err.message || err);
     process.exit(1);
