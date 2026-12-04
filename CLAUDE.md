@@ -13,6 +13,8 @@ This project is a team of Claude Code expert agents. The team advises a client w
 | `knowledge/<agent-name>/` | One knowledge folder per agent. The agent reads it before every answer; its `README.md` says what belongs there |
 | `docs/agent-brains.md` | Each agent's model (brain), first name, voice and working style, and why |
 | `scripts/validate_team.py` | Checks that the agent and skill files are well-formed and wired correctly |
+| `scripts/package_agent_skill.py` | Packages one agent as a standalone Claude skill zip in `exports/`, ready to upload under Customize > Skills |
+| `exports/` | Packaged skill zips, e.g. `grace-food-safety-specialist.zip` |
 
 ## The team
 
