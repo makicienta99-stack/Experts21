@@ -17,6 +17,7 @@ Research compiled **December 4, 2026** as shared context for the team of expert 
 | 8 | [08-risks.md](08-risks.md) | Biggest risks, likelihood/impact, mitigations |
 | — | [expert-roster.md](expert-roster.md) | The 27 agents (25 experts + orchestrator + agent architect) and their 42 shared skills |
 | — | [deliverables/](deliverables/) | Answers and documents produced by the expert team |
+| — | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts: one expert, several experts via the orchestrator, the whole team |
 
 ## Executive summary
 
