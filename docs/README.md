@@ -15,6 +15,7 @@ Research compiled **December 4, 2026** as shared context for the team of expert 
 | 6 | [06-staffing.md](06-staffing.md) | Org chart, wages ($15 min wage), labor law, hiring |
 | 7 | [07-marketing.md](07-marketing.md) | Positioning, launch plan, channels, budget |
 | 8 | [08-risks.md](08-risks.md) | Biggest risks, likelihood/impact, mitigations |
+| — | [expert-roster.md](expert-roster.md) | The 25 expert agents, their job descriptions, and their 38 shared skills |
 
 ## Executive summary
 
